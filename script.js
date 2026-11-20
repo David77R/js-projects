@@ -8,6 +8,7 @@ const phrases = [
 const title = document.getElementById("titulo");
 const text = document.getElementById("texto");
 const button = document.getElementById("boton");
+const prev = document.getElementById("prev");
 
 function show(item) {
     title.textContent = item.title;
@@ -22,6 +23,14 @@ button.addEventListener("click", () => {
     index  = index + 1;
     if ( index === phrases.length) {
      index = 0;
+    }
+    show(phrases[index]);
+});
+
+    prev.addEventListener("click", () => {
+    index  = index - 1;
+    if ( index < 0) {
+     index = -phrases.length - 1;
     }
     show(phrases[index]);
 });

@@ -1,4 +1,4 @@
-const phrases = [
+let phrases = [
     { title: "First", text: "first text"},
     { title: "Second", text: "second text"},
     { title: "Third", text: "third text"},
@@ -33,4 +33,11 @@ button.addEventListener("click", () => {
      index = -phrases.length - 1;
     }
     show(phrases[index]);
+});
+
+fetch("https://jsonplaceholder.typicodee.com/posts")
+.then(response => response.json())
+.then(data =>{
+    phrases = data.map(post => ({ title: post.title, text: post.body}));
+    show(phrases[0]);
 });

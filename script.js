@@ -30,12 +30,12 @@ button.addEventListener("click", () => {
     prev.addEventListener("click", () => {
     index  = index - 1;
     if ( index < 0) {
-     index = -phrases.length - 1;
+     index = phrases.length - 1;
     }
     show(phrases[index]);
 });
 
-fetch("https://jsonplaceholder.typicodee.com/posts")
+fetch("https://jsonplaceholder.typicode.com/posts")
 .then(response => response.json())
 .then(data =>{
     phrases = data.map(post => ({ title: post.title, text: post.body}));
